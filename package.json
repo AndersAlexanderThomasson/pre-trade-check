@@ -1,0 +1,39 @@
+{
+  "name": "pre-trade-check",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack && node scripts/migrate.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/lib/signal.test.ts",
+    "build:android-web": "node scripts/build-android.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "cap:sync": "npm run build:android-web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/status-bar": "^9.0.3",
+    "@electric-sql/pglite": "^0.6.4",
+    "next": "15.5.31",
+    "pg": "^8.23.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.31",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}
